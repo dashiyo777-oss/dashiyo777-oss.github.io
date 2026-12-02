@@ -4061,7 +4061,7 @@ const POLITICIANS = [
   },
   
   {
-    id:"P509", name:"犬童 周作", reading:"いんどう しゅうさく", party:"自民党", role:"参議院議員",
+    id:"P509", name:"いんどう 周作", reading:"いんどう しゅうさく", party:"自民党", role:"参議院議員",
     chamber:"参議院", district:"比例", status:"現職", gender:"男", age:null,
     total:null, rank:"",
     axes:null,
@@ -4086,7 +4086,7 @@ const POLITICIANS = [
   },
   
   {
-    id:"P513", name:"上野 蛍", reading:"うえの ほたる", party:"日本維新の会", role:"参議院議員",
+    id:"P513", name:"上野 ほたる", reading:"うえの ほたる", party:"日本維新の会", role:"参議院議員",
     chamber:"参議院", district:"比例", status:"現職", gender:"女", age:null,
     total:null, rank:"",
     axes:null,
@@ -4143,7 +4143,7 @@ const POLITICIANS = [
   },
   
   {
-    id:"P523", name:"江原 久美子", reading:"えはら くみこ", party:"国民民主党", role:"参議院議員",
+    id:"P523", name:"江原 くみ子", reading:"えはら くみこ", party:"国民民主党", role:"参議院議員",
     chamber:"参議院", district:"埼玉", status:"現職", gender:"女", age:null,
     total:null, rank:"",
     axes:null,
@@ -4471,7 +4471,7 @@ const POLITICIANS = [
     flag_crime:false, flag_caution:false, updated:"2026.06", survey:"未評価"
   },
   {
-    id:"P569", name:"郡山 玲", reading:"こおりやま りょう", party:"立憲民主党", role:"参議院議員",
+    id:"P569", name:"郡山 りょう", reading:"こおりやま りょう", party:"立憲民主党", role:"参議院議員",
     chamber:"参議院", district:"比例", status:"現職", gender:"男", age:null,
     total:null, rank:"",
     axes:null,
@@ -6199,7 +6199,7 @@ const POLITICIANS = [
     flag_crime:false, flag_caution:false, updated:"2026.05", survey:"評価済"
   },
   {
-    id:"P816", name:"山本 譲司", reading:"やまもと じょうじ", party:"れいわ新選組", role:"衆議院議員（比例南関東）、れいわ新選組代表、元東京都議会議員",
+    id:"P816", name:"山本 ジョージ", reading:"やまもと じょうじ", party:"れいわ新選組", role:"衆議院議員（比例南関東）、れいわ新選組代表、元東京都議会議員",
     chamber:"衆議院", district:"比例南関東", status:"現職", gender:"男", age:63,
     total:60, rank:"C-",
     axes:[4,3,2,3,3,3,4,2],
