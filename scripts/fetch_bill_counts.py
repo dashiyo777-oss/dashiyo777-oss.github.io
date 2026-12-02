@@ -82,7 +82,18 @@ def normalize(name: str) -> str:
     return name.strip()
 
 
-def fetch_html(url: str, encoding: str | None = None) -> str | None:
+def fetch_html(url: str, encoding: str | None = None, retries: int = 3) -> str | None:
+    """取得に失敗したら間を空けて最大 retries 回やり直す"""
+    for attempt in range(retries):
+        html = _fetch_html_once(url, encoding)
+        if html is not None:
+            return html
+        if attempt < retries - 1:
+            time.sleep(SLEEP * (attempt + 2))
+    return None
+
+
+def _fetch_html_once(url: str, encoding: str | None = None) -> str | None:
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=30) as resp:
@@ -409,6 +420,18 @@ def main() -> None:
 
     if args.dry_run:
         out("\n[DRY-RUN] 完了（ファイル更新なし）")
+        return
+
+    # 取得に失敗したページがあれば書き込まない（その法案・会期の分が抜け、件数が減って見えるため）
+    if errors:
+        out(f"\n✗ 取得に失敗したページが {len(errors)} 件あるため、facts.json は更新しません")
+        for e in errors:
+            out(f"  {e}")
+        sys.exit(1)
+
+    # --test は最新の会期だけを数えるため、facts.json には書き込まない
+    if args.test:
+        out(f"\n[TEST] 第{UNTIL_SESSION}回: 発議 {sum(sponsor_counts.values())}件・賛成 {sum(supporter_counts.values())}件（facts.json は更新しません）")
         return
 
     # ── facts.json 更新 ──────────────────────────────────────

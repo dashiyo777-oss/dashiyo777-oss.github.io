@@ -54,7 +54,18 @@ def normalize(name: str) -> str:
     return name.strip()
 
 
-def fetch_html(url: str, encoding: str | None = None) -> str | None:
+def fetch_html(url: str, encoding: str | None = None, retries: int = 3) -> str | None:
+    """取得に失敗したら間を空けて最大 retries 回やり直す"""
+    for attempt in range(retries):
+        html = _fetch_html_once(url, encoding)
+        if html is not None:
+            return html
+        if attempt < retries - 1:
+            time.sleep(SLEEP * (attempt + 2))
+    return None
+
+
+def _fetch_html_once(url: str, encoding: str | None = None) -> str | None:
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=20) as resp:
@@ -192,24 +203,29 @@ def main():
         print("\n[DRY-RUN] 完了（ファイル更新なし）")
         return
 
+    # 1会期でも取得に失敗したら書き込まない（その会期の分が丸ごと抜け、件数が減って見えるため）
+    if errors:
+        print("\n✗ 取得に失敗した会期があるため、facts.json は更新しません")
+        for e in errors:
+            print(f"  {e}")
+        sys.exit(1)
+
+    # --test は最新の会期だけを数えるため、facts.json には書き込まない
+    if args.test:
+        print(f"\n[TEST] 第{UNTIL_SESSION}回: {sum(question_counts.values())}通・{len(question_counts)}人（facts.json は更新しません）")
+        return
+
     # ── facts.json 更新 ──
     with open(FACTS_PATH, encoding='utf-8') as f:
         facts = json.load(f)
 
     period_str = f"第{FROM_SESSION}回〜第{UNTIL_SESSION}回国会"
 
-    # カウントがあった議員を更新
-    for pid, count in question_counts.items():
-        if pid not in facts:
-            facts[pid] = {}
-        facts[pid]["question_count"]  = count
+    # 全員を今回の集計値で上書きする（前回あって今回0の議員も0に戻す）
+    for pid in set(facts) | set(question_counts):
+        facts.setdefault(pid, {})
+        facts[pid]["question_count"]  = question_counts.get(pid, 0)
         facts[pid]["question_period"] = period_str
-
-    # カウントがなかった議員は 0 を明示
-    for pid in facts:
-        if "question_count" not in facts[pid]:
-            facts[pid]["question_count"]  = 0
-            facts[pid]["question_period"] = period_str
 
     with open(FACTS_PATH, "w", encoding='utf-8') as f:
         json.dump(facts, f, ensure_ascii=False, indent=2)
