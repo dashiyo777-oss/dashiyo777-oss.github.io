@@ -5567,13 +5567,13 @@ const POLITICIANS = [
   },
   
   {
-    id:"P509", name:"犬童 周作", reading:"いんどう しゅうさく", party:"自民党", role:"参議院議員",
+    id:"P509", name:"いんどう 周作", reading:"いんどう しゅうさく", party:"自民党", role:"参議院議員",
     chamber:"参議院", district:"比例", status:"現職", gender:"男", age:null,
     total:null, rank:"",
     axes:null,
     stances:{tax_cut:"△",active_fiscal:"○",discipline:"○",defense:"◎",econ_sec:"◎",immigration:"△",renewable:"△",nuclear:"◎",expo:"○",ir:"○",mynumber:"◎",birthrate:"○",education:"○",regional:"○",china:"○",foreign:"○",food:"○",semi:"◎"},
     plus:"東大法→郵政省→デジタル庁統括官付審議官→総務省サイバーセキュリティ審議官という情報通信・デジタル・サイバーセキュリティ政策30年の最高峰キャリア。自民比例最多482,058票という圧倒的な組織票基盤。", minus:"郵政・通信業界の組織票頼みの当選構造で政策の独立性への懸念がある。58歳初当選で在職期間が限られる。",
-    comment:"郵政民営化・マイナンバー・デジタル庁創設など時代の転換点に関わり続けた情報通信政策の第一人者。デジタル・サイバーセキュリティ分野での専門知識を国政に直結させる即戦力として、デジタル政策での貢献が期待される。",
+    comment:"郵政民営化・マイナンバー・デジタル庁創設など時代の転換点に関わり続けた情報通信政策の第一人者。デジタル・サイバーセキュリティ分野での専門知識を国政に直結させる即戦力として、デジタル政策での貢献が期待される。参議院の議員名簿の登録名。名簿に併記の本名は「犬童周作」。",
     links:{hp:"https://www.google.com/search?q=%E7%8A%AC%E7%AB%A5%20%E5%91%A8%E4%BD%9C%20%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88%20%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8",tw:"",wiki:"https://ja.wikipedia.org/wiki/%E7%8A%AC%E7%AB%A5%E5%91%A8%E4%BD%9C",yt:""},
     flag_crime:false, flag_caution:false, updated:"2026.06", survey:"未評価"
   },
@@ -5601,13 +5601,13 @@ const POLITICIANS = [
   },
   
   {
-    id:"P513", name:"上野 蛍", reading:"うえの ほたる", party:"日本維新の会", role:"参議院議員",
+    id:"P513", name:"上野 ほたる", reading:"うえの ほたる", party:"日本維新の会", role:"参議院議員",
     chamber:"参議院", district:"比例", status:"現職", gender:"女", age:null,
     total:null, rank:"",
     axes:null,
     stances:{tax_cut:"○",active_fiscal:"△",discipline:"◎",defense:"○",econ_sec:"○",immigration:"○",renewable:"◎",nuclear:"△",expo:"◎",ir:"◎",mynumber:"◎",birthrate:"○",education:"◎",regional:"◎",china:"○",foreign:"○",food:"○",semi:"○"},
     plus:"富山市議3期12年で子育て・教育・地域政策に取り組んだ地方政治経験。富山県から2人目・維新所属初の女性国会議員として地域の女性代表としての象徴的存在感を持つ。", minus:"前任者の不祥事（公設秘書給与詐欺）に伴う繰上当選で突然の国政入り。学歴・専門的キャリアの制約から政策の幅広さ確立がこれからの課題。",
-    comment:"介護施設事務から富山市議3期を経て繰上当選で参議院入りした叩き上げの市民派議員。子育て・教育政策への現場視点が強みだが、国政での立法実績形成と政策の幅広さの獲得が1期目の課題。",
+    comment:"介護施設事務から富山市議3期を経て繰上当選で参議院入りした叩き上げの市民派議員。子育て・教育政策への現場視点が強みだが、国政での立法実績形成と政策の幅広さの獲得が1期目の課題。参議院の議員名簿の登録名。名簿に併記の本名は「上野蛍」。",
     links:{hp:"https://www.google.com/search?q=%E4%B8%8A%E9%87%8E%20%E8%9B%8D%20%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88%20%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8",tw:"",wiki:"",yt:""},
     flag_crime:false, flag_caution:false, updated:"2026.06", survey:"未評価"
   },
@@ -5679,13 +5679,13 @@ const POLITICIANS = [
   },
   
   {
-    id:"P523", name:"江原 久美子", reading:"えはら くみこ", party:"国民民主党", role:"参議院議員",
+    id:"P523", name:"江原 くみ子", reading:"えはら くみこ", party:"国民民主党", role:"参議院議員",
     chamber:"参議院", district:"埼玉", status:"現職", gender:"女", age:null,
     total:null, rank:"",
     axes:null,
     stances:{tax_cut:"◎",active_fiscal:"◎",discipline:"△",defense:"○",econ_sec:"○",immigration:"△",renewable:"○",nuclear:"○",expo:"△",ir:"△",mynumber:"○",birthrate:"◎",education:"◎",regional:"○",china:"△",foreign:"○",food:"○",semi:"○"},
     plus:"深谷市議1期・埼玉県議3期（計4期約18年）の豊富な地方政治経験。参議院財政金融委員会・決算委員会に所属し、国民民主政務調査会副会長・税務調査会副事務局長として政策立案に関与。", minus:"55歳で将来性の点では限定的。信金→秘書→地方議員のキャリアから国際・安保分野の専門性は薄い。",
-    comment:"市議・県議4期18年の豊富な地方政治実績を国政に持ち込んだ実務派。政務調査副会長として財政・税務政策に携わり、おひとりさま支援・消費者保護での市民視点の政策立案が強み。",
+    comment:"市議・県議4期18年の豊富な地方政治実績を国政に持ち込んだ実務派。政務調査副会長として財政・税務政策に携わり、おひとりさま支援・消費者保護での市民視点の政策立案が強み。参議院の議員名簿の登録名。名簿に併記の本名は「江原久美子」。",
     links:{hp:"https://www.google.com/search?q=%E6%B1%9F%E5%8E%9F%20%E4%B9%85%E7%BE%8E%E5%AD%90%20%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88%20%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8",tw:"",wiki:"",yt:""},
     flag_crime:false, flag_caution:false, updated:"2026.06", survey:"未評価"
   },
@@ -6130,13 +6130,13 @@ const POLITICIANS = [
     flag_crime:false, flag_caution:false, updated:"2026.06", survey:"未評価"
   },
   {
-    id:"P569", name:"郡山 玲", reading:"こおりやま りょう", party:"立憲民主党", role:"参議院議員",
+    id:"P569", name:"郡山 りょう", reading:"こおりやま りょう", party:"立憲民主党", role:"参議院議員",
     chamber:"参議院", district:"比例", status:"現職", gender:"男", age:null,
     total:null, rank:"",
     axes:null,
     stances:{tax_cut:"○",active_fiscal:"○",discipline:"○",defense:"△",econ_sec:"○",immigration:"○",renewable:"◎",nuclear:"×",expo:"△",ir:"×",mynumber:"△",birthrate:"○",education:"◎",regional:"○",china:"△",foreign:"○",food:"○",semi:"○"},
     plus:"武蔵精密工業での製造業30年キャリアと労組書記長・委員長経験。厚生労働委員会・デジタル特別委員会に所属し、製造業・労働政策の現場専門家として独自の知見を持つ。", minus:"組織型比例当選で一般的な知名度が低い。大学進学なし・官僚経験なしで広範な政策立案経験に乏しく、立法実務の習得が最優先課題。",
-    comment:"製造業30年・労組委員長経験を持つ労働現場の専門家が比例当選。製造業・労働政策・社会保障の現場視点はユニークだが、立法実務・政策立案能力の早期確立が課題。",
+    comment:"製造業30年・労組委員長経験を持つ労働現場の専門家が比例当選。製造業・労働政策・社会保障の現場視点はユニークだが、立法実務・政策立案能力の早期確立が課題。参議院の議員名簿の登録名。名簿に併記の本名は「郡山玲」。",
     links:{hp:"https://www.google.com/search?q=%E9%83%A1%E5%B1%B1%20%E3%82%8A%E3%82%87%E3%81%86%20%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88%20%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8",tw:"",wiki:"",yt:""},
     flag_crime:false, flag_caution:false, updated:"2026.06", survey:"未評価"
   },
@@ -8485,13 +8485,13 @@ const POLITICIANS = [
     flag_crime:false, flag_caution:false, updated:"2026.05", survey:"評価済"
   },
   {
-    id:"P816", name:"山本 譲司", reading:"やまもと じょうじ", party:"れいわ新選組", role:"衆議院議員（比例南関東）、れいわ新選組代表、元東京都議会議員",
+    id:"P816", name:"山本 ジョージ", reading:"やまもと じょうじ", party:"れいわ新選組", role:"衆議院議員（比例南関東）、れいわ新選組代表、元東京都議会議員",
     chamber:"衆議院", district:"比例南関東", status:"現職", gender:"男", age:63,
     total:60, rank:"C-",
     axes:[4,3,2,3,3,3,4,2],
     stances:{tax_cut:"◎",active_fiscal:"◎",discipline:"×",defense:"×",econ_sec:"△",immigration:"○",renewable:"○",nuclear:"×",expo:"×",ir:"×",mynumber:"×",birthrate:"○",education:"○",regional:"△",china:"○",foreign:"○",food:"○",semi:"△"},
     plus:"服役中に触法障害者の実態を知り、出所後は訪問介護員として障害者・受刑者の社会復帰支援に25年以上従事。著書『獄窓記』で新潮ドキュメント賞受賞。刑事司法・障害者福祉の現場を知る唯一の議員として当事者視点を国会に持ち込む。", minus:"2000年に政策秘書給与詐取（詐欺罪）で実刑判決・服役という前科あり。2025年参院選でも落選し、2026年衆院選での当選は候補者不足による繰り上げという側面もある。",
-    comment:"罪を犯し服役した事実は重いが、その後の25年にわたる更生・社会貢献活動は本物。障害者・出所者の社会復帰という誰もが見て見ぬふりをしてきた課題に現場から取り組んできた稀有な議員。れいわ幹事長として25年ぶりに国政復帰。",
+    comment:"罪を犯し服役した事実は重いが、その後の25年にわたる更生・社会貢献活動は本物。障害者・出所者の社会復帰という誰もが見て見ぬふりをしてきた課題に現場から取り組んできた稀有な議員。れいわ幹事長として25年ぶりに国政復帰。衆議院の議員名簿の登録名は「山本ジョージ」。",
     links:{hp:"https://www.google.com/search?q=%E5%B1%B1%E6%9C%AC%20%E8%AD%B2%E5%8F%B8%20%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88%20%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8",tw:"",wiki:"https://ja.wikipedia.org/wiki/山本譲司",yt:""},
     flag_crime:true, flag_caution:false, updated:"2026.05", survey:"評価済"
   },
