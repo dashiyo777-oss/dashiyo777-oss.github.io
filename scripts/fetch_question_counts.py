@@ -11,7 +11,7 @@ HTML形式が2種類あるため自動検出して対応：
 
 使い方:
   python3 scripts/fetch_question_counts.py          # 全15会期取得
-  python3 scripts/fetch_question_counts.py --test   # 第221回のみ（動作確認）
+  python3 scripts/fetch_question_counts.py --test   # 最新の会期のみ（動作確認）
   python3 scripts/fetch_question_counts.py --dry-run # API呼び出しなし
 """
 
@@ -30,9 +30,10 @@ UNMATCHED  = os.path.join(BASE_DIR, "unmatched_question_names.txt")
 ERROR_LOG  = os.path.join(BASE_DIR, "error_log.txt")
 
 # 取得対象会期（2021年11月以降）
-SESSIONS      = list(range(207, 222))   # 207〜221
+# 会期が新しく召集されたら UNTIL_SESSION を上げる（会期中も途中経過を取得する）
 FROM_SESSION  = 207
-UNTIL_SESSION = 221
+UNTIL_SESSION = 222
+SESSIONS      = list(range(FROM_SESSION, UNTIL_SESSION + 1))   # 207〜222
 
 SHUGIIN_URL = "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/kaiji{n}_l.htm"
 SANGIIN_URL = "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/{n}/syuisyo.htm"
@@ -44,14 +45,27 @@ ALIASES = get_aliases("shugiin_shitsumon")
 # ── ユーティリティ ──────────────────────────────────────────────
 
 def normalize(name: str) -> str:
-    """NFKC正規化 + 全スペース（全角含む）除去 + 末尾の「君」除去"""
+    """NFKC正規化 + 全スペース（全角含む）除去 + 末尾の「君」除去
+    共同提出（「田村智子君外三名」など）は筆頭提出者だけを数える"""
     name = unicodedata.normalize("NFKC", name)
     name = re.sub(r'[\s　]+', '', name)
+    name = re.sub(r'君外[一二三四五六七八九十百\d]+名$', '', name)
     name = name.rstrip('君')
     return name.strip()
 
 
-def fetch_html(url: str, encoding: str | None = None) -> str | None:
+def fetch_html(url: str, encoding: str | None = None, retries: int = 3) -> str | None:
+    """取得に失敗したら間を空けて最大 retries 回やり直す"""
+    for attempt in range(retries):
+        html = _fetch_html_once(url, encoding)
+        if html is not None:
+            return html
+        if attempt < retries - 1:
+            time.sleep(SLEEP * (attempt + 2))
+    return None
+
+
+def _fetch_html_once(url: str, encoding: str | None = None) -> str | None:
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=20) as resp:
@@ -123,7 +137,7 @@ def build_name_dict() -> dict[str, str]:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true", help="API呼び出しなし（確認のみ）")
-    parser.add_argument("--test",    action="store_true", help="第221回のみ（動作確認）")
+    parser.add_argument("--test",    action="store_true", help="最新の会期のみ（動作確認）")
     args = parser.parse_args()
 
     # ── robots.txt 確認 ──
@@ -147,7 +161,7 @@ def main():
     unmatched: dict[str, int]       = collections.Counter()
     errors: list[str]               = []
 
-    sessions = [221] if args.test else SESSIONS
+    sessions = [UNTIL_SESSION] if args.test else SESSIONS
 
     # ── 各会期・各院を巡回 ──
     for session in sessions:
@@ -189,24 +203,29 @@ def main():
         print("\n[DRY-RUN] 完了（ファイル更新なし）")
         return
 
+    # 1会期でも取得に失敗したら書き込まない（その会期の分が丸ごと抜け、件数が減って見えるため）
+    if errors:
+        print("\n✗ 取得に失敗した会期があるため、facts.json は更新しません")
+        for e in errors:
+            print(f"  {e}")
+        sys.exit(1)
+
+    # --test は最新の会期だけを数えるため、facts.json には書き込まない
+    if args.test:
+        print(f"\n[TEST] 第{UNTIL_SESSION}回: {sum(question_counts.values())}通・{len(question_counts)}人（facts.json は更新しません）")
+        return
+
     # ── facts.json 更新 ──
     with open(FACTS_PATH, encoding='utf-8') as f:
         facts = json.load(f)
 
     period_str = f"第{FROM_SESSION}回〜第{UNTIL_SESSION}回国会"
 
-    # カウントがあった議員を更新
-    for pid, count in question_counts.items():
-        if pid not in facts:
-            facts[pid] = {}
-        facts[pid]["question_count"]  = count
+    # 全員を今回の集計値で上書きする（前回あって今回0の議員も0に戻す）
+    for pid in set(facts) | set(question_counts):
+        facts.setdefault(pid, {})
+        facts[pid]["question_count"]  = question_counts.get(pid, 0)
         facts[pid]["question_period"] = period_str
-
-    # カウントがなかった議員は 0 を明示
-    for pid in facts:
-        if "question_count" not in facts[pid]:
-            facts[pid]["question_count"]  = 0
-            facts[pid]["question_period"] = period_str
 
     with open(FACTS_PATH, "w", encoding='utf-8') as f:
         json.dump(facts, f, ensure_ascii=False, indent=2)

@@ -13,7 +13,7 @@ on:
         type: choice
         options:
           - full    # 全15会期（約2〜3分）
-          - test    # 第221回のみ（動作確認）
+          - test    # 最新の会期のみ（動作確認）
 
 jobs:
   fetch:
