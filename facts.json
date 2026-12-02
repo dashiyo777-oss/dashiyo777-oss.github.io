@@ -5504,7 +5504,8 @@
     "question_period": "第207回〜第221回国会",
     "bill_sponsor_count": 0,
     "bill_supporter_count": 0,
-    "bill_period": "第207回〜第221回国会"
+    "bill_period": "第207回〜第221回国会",
+    "alias_used": "吉良よし子"
   },
   "P562": {
     "name": "吉良佳子",
@@ -5579,13 +5580,14 @@
   },
   "P569": {
     "name": "郡山玲",
-    "speech_count": 0,
+    "speech_count": 242,
     "period": "2021-11-01〜2026-12-02",
     "question_count": 0,
     "question_period": "第207回〜第221回国会",
     "bill_sponsor_count": 0,
     "bill_supporter_count": 0,
-    "bill_period": "第207回〜第221回国会"
+    "bill_period": "第207回〜第221回国会",
+    "alias_used": "郡山りょう"
   },
   "P571": {
     "name": "古賀千景",
@@ -5715,7 +5717,8 @@
     "question_period": "第207回〜第221回国会",
     "bill_sponsor_count": 0,
     "bill_supporter_count": 0,
-    "bill_period": "第207回〜第221回国会"
+    "bill_period": "第207回〜第221回国会",
+    "alias_used": "こやり隆史"
   },
   "P585": {
     "name": "小鑓隆史",
@@ -5846,7 +5849,8 @@
     "question_period": "第207回〜第221回国会",
     "bill_sponsor_count": 0,
     "bill_supporter_count": 0,
-    "bill_period": "第207回〜第221回国会"
+    "bill_period": "第207回〜第221回国会",
+    "alias_used": "塩村あやか"
   },
   "P598": {
     "name": "塩村文夏",
@@ -6747,7 +6751,8 @@
     "question_period": "第207回〜第221回国会",
     "bill_sponsor_count": 0,
     "bill_supporter_count": 0,
-    "bill_period": "第207回〜第221回国会"
+    "bill_period": "第207回〜第221回国会",
+    "alias_used": "牧野たかお"
   },
   "P698": {
     "name": "牧野京夫",
@@ -6998,7 +7003,8 @@
     "question_period": "第207回〜第221回国会",
     "bill_sponsor_count": 0,
     "bill_supporter_count": 0,
-    "bill_period": "第207回〜第221回国会"
+    "bill_period": "第207回〜第221回国会",
+    "alias_used": "森ゆうこ"
   },
   "P728": {
     "name": "森裕子",
