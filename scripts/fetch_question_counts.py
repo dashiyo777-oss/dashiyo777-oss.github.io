@@ -11,7 +11,7 @@ HTML形式が2種類あるため自動検出して対応：
 
 使い方:
   python3 scripts/fetch_question_counts.py          # 全15会期取得
-  python3 scripts/fetch_question_counts.py --test   # 第221回のみ（動作確認）
+  python3 scripts/fetch_question_counts.py --test   # 最新の会期のみ（動作確認）
   python3 scripts/fetch_question_counts.py --dry-run # API呼び出しなし
 """
 
@@ -30,9 +30,10 @@ UNMATCHED  = os.path.join(BASE_DIR, "unmatched_question_names.txt")
 ERROR_LOG  = os.path.join(BASE_DIR, "error_log.txt")
 
 # 取得対象会期（2021年11月以降）
-SESSIONS      = list(range(207, 222))   # 207〜221
+# 会期が新しく召集されたら UNTIL_SESSION を上げる（会期中も途中経過を取得する）
 FROM_SESSION  = 207
-UNTIL_SESSION = 221
+UNTIL_SESSION = 222
+SESSIONS      = list(range(FROM_SESSION, UNTIL_SESSION + 1))   # 207〜222
 
 SHUGIIN_URL = "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/kaiji{n}_l.htm"
 SANGIIN_URL = "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/{n}/syuisyo.htm"
@@ -44,9 +45,11 @@ ALIASES = get_aliases("shugiin_shitsumon")
 # ── ユーティリティ ──────────────────────────────────────────────
 
 def normalize(name: str) -> str:
-    """NFKC正規化 + 全スペース（全角含む）除去 + 末尾の「君」除去"""
+    """NFKC正規化 + 全スペース（全角含む）除去 + 末尾の「君」除去
+    共同提出（「田村智子君外三名」など）は筆頭提出者だけを数える"""
     name = unicodedata.normalize("NFKC", name)
     name = re.sub(r'[\s　]+', '', name)
+    name = re.sub(r'君外[一二三四五六七八九十百\d]+名$', '', name)
     name = name.rstrip('君')
     return name.strip()
 
@@ -123,7 +126,7 @@ def build_name_dict() -> dict[str, str]:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true", help="API呼び出しなし（確認のみ）")
-    parser.add_argument("--test",    action="store_true", help="第221回のみ（動作確認）")
+    parser.add_argument("--test",    action="store_true", help="最新の会期のみ（動作確認）")
     args = parser.parse_args()
 
     # ── robots.txt 確認 ──
@@ -147,7 +150,7 @@ def main():
     unmatched: dict[str, int]       = collections.Counter()
     errors: list[str]               = []
 
-    sessions = [221] if args.test else SESSIONS
+    sessions = [UNTIL_SESSION] if args.test else SESSIONS
 
     # ── 各会期・各院を巡回 ──
     for session in sessions:

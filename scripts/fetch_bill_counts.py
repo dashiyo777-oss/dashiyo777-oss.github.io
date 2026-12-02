@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-第207〜221回の衆法・参法を巡回し、発議者・賛成者カウントを facts.json に追加。
+第207〜222回の衆法・参法を巡回し、発議者・賛成者カウントを facts.json に追加。
 
 衆議院: kaiji{NNN}.htm → keika/{HEX}.htm (Shift_JIS)
   - 「議案提出者一覧」の次の width="60%" セル → 発議者全員（;区切り）
@@ -17,8 +17,8 @@
   bill_period          : 対象会期文字列
 
 使い方:
-  python3 scripts/fetch_bill_counts.py          # 全15会期（第207〜221回）
-  python3 scripts/fetch_bill_counts.py --test   # 第221回のみ（動作確認）
+  python3 scripts/fetch_bill_counts.py          # 全16会期（第207〜222回）
+  python3 scripts/fetch_bill_counts.py --test   # 最新の会期のみ（動作確認）
   python3 scripts/fetch_bill_counts.py --dry-run
 """
 
@@ -38,9 +38,9 @@ UNMATCHED  = os.path.join(BASE_DIR, "unmatched_bill_names.txt")
 ERROR_LOG  = os.path.join(BASE_DIR, "error_log.txt")
 SUMMARY    = os.environ.get("GITHUB_STEP_SUMMARY", "")
 
-SESSIONS      = list(range(207, 222))
+SESSIONS      = list(range(207, 223))   # 会期が新しく召集されたら UNTIL_SESSION と合わせて上げる
 FROM_SESSION  = 207
-UNTIL_SESSION = 221
+UNTIL_SESSION = 222
 
 # 衆議院: kaiji{N}.htm は gian/ ディレクトリ配下
 SHUGIIN_LIST_URL = (
@@ -248,7 +248,7 @@ def build_name_dict() -> dict[str, str]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true", help="API呼び出しなし")
-    parser.add_argument("--test",    action="store_true", help="第221回のみ")
+    parser.add_argument("--test",    action="store_true", help="最新の会期のみ")
     args = parser.parse_args()
 
     name_to_pid = build_name_dict()
@@ -272,7 +272,7 @@ def main() -> None:
     # URL は会期ごとに別ページが生成されるため URL 一意 ≠ 法案一意。
     processed_bill_keys: set[tuple[int, int]] = set()
 
-    sessions = [221] if args.test else SESSIONS
+    sessions = [UNTIL_SESSION] if args.test else SESSIONS
 
     for session in sessions:
         out(f"\n{'='*52}")
@@ -416,7 +416,7 @@ def main() -> None:
         facts = json.load(f)
 
     period_str = (
-        "第221回国会"
+        f"第{UNTIL_SESSION}回国会"
         if args.test
         else f"第{FROM_SESSION}回〜第{UNTIL_SESSION}回国会"
     )
