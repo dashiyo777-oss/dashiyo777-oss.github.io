@@ -1,35 +1,85 @@
 {
-  "generated": "2026.11.04",
-  "period_from": "2026.10.04",
-  "period_to": "2026.11.04",
+  "generated": "2026.12.05",
+  "period_from": "2026.11.04",
+  "period_to": "2026.12.05",
   "first_run": false,
   "no_change": false,
   "speech_top3": [
     {
+      "id": "P230",
+      "name": "高市 早苗",
+      "party": "自民党",
+      "prev": 3050,
+      "curr": 3356,
+      "diff": 306
+    },
+    {
       "id": "P067",
       "name": "上野 賢一郎",
       "party": "自民党",
-      "prev": 1918,
-      "curr": 2737,
-      "diff": 819
+      "prev": 2737,
+      "curr": 2992,
+      "diff": 255
     },
     {
-      "id": "P006",
-      "name": "赤澤 亮正",
-      "party": "自民党",
-      "prev": 1359,
-      "curr": 1881,
-      "diff": 522
-    },
-    {
-      "id": "P433",
-      "name": "山下 貴司",
-      "party": "自民党",
-      "prev": 603,
-      "curr": 1108,
-      "diff": 505
+      "id": "P569",
+      "name": "郡山 りょう",
+      "party": "立憲民主党",
+      "prev": 0,
+      "curr": 242,
+      "diff": 242
     }
   ],
-  "question_top3": [],
-  "bill_top3": []
+  "question_top3": [
+    {
+      "id": "P487",
+      "name": "石垣 のりこ",
+      "party": "立憲民主党",
+      "prev": 154,
+      "curr": 169,
+      "diff": 15
+    },
+    {
+      "id": "P530",
+      "name": "奥田 ふみよ",
+      "party": "れいわ新選組",
+      "prev": 10,
+      "curr": 22,
+      "diff": 12
+    },
+    {
+      "id": "P091",
+      "name": "緒方 林太郎",
+      "party": "無所属",
+      "prev": 60,
+      "curr": 71,
+      "diff": 11
+    }
+  ],
+  "bill_top3": [
+    {
+      "id": "P551",
+      "name": "神谷 宗幣",
+      "party": "参政党",
+      "prev": 8,
+      "curr": 13,
+      "diff": 5
+    },
+    {
+      "id": "P371",
+      "name": "古川 元久",
+      "party": "国民民主党",
+      "prev": 29,
+      "curr": 31,
+      "diff": 2
+    },
+    {
+      "id": "P125",
+      "name": "金村 龍那",
+      "party": "日本維新の会",
+      "prev": 22,
+      "curr": 23,
+      "diff": 1
+    }
+  ]
 }
