@@ -3441,7 +3441,7 @@ const POLITICIANS = [
     total:57, rank:"D",
     axes:[3,4,3,3,2,3,3,2],
     stances:{tax_cut:"△",active_fiscal:"○",discipline:"○",defense:"○",econ_sec:"○",immigration:"△",renewable:"○",nuclear:"○",expo:"○",ir:"○",mynumber:"○",birthrate:"○",education:"○",regional:"◎",china:"△",foreign:"○",food:"○",semi:"○"},
-    flag_crime:false, flag_caution:true, updated:"2026.09", survey:"評価済"
+    flag_crime:false, flag_caution:true, updated:"2026.12", survey:"評価済"
   },
   {
     id:"P426", name:"山岡 達丸", reading:"やまおか たつまる", party:"中道改革連合", role:"衆議院議員",
@@ -6256,7 +6256,7 @@ const POLITICIANS = [
   }
 ];
 
-const EVIDENCE_COUNT = 558;
+const EVIDENCE_COUNT = 560;
 
 const CHANGELOG = [
   {pid:"P493", date:"2026-05-29", summary:"安全保障5・長期国益4に上方修正。30年紛争実務・国連PKO統括・『新国防論』著者として唯一無二の実績を反映。ウクライナ発言は賛否両論として政治倫理2に緩和。", before_total:60, after_total:62, action:"update"},
